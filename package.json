@@ -1,0 +1,87 @@
+{
+  "name": "beatfall",
+  "productName": "Beatfall",
+  "version": "1.0.0",
+  "description": "Desktop music companion: a block of glass with water inside that rains to the beat of whatever is playing on Windows.",
+  "author": "agustintortir",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "main": "app/main.mjs",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/agustintortir/beatfall.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "listener": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-listener.ps1",
+    "prestart": "npm run listener",
+    "start": "electron .",
+    "test": "node --test \"test/*.test.mjs\"",
+    "predist": "npm run listener",
+    "dist": "electron-builder --win nsis --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "io.github.agustintortir.beatfall",
+    "productName": "Beatfall",
+    "copyright": "MIT © 2026 agustintortir and contributors",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "app/**/*",
+      "package.json",
+      "LICENSE",
+      "THIRD-PARTY-NOTICES.md"
+    ],
+    "asar": true,
+    "asarUnpack": [
+      "app/bin/**",
+      "app/media-session.ps1"
+    ],
+    "electronLanguages": [
+      "en-US",
+      "es",
+      "es-419"
+    ],
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true
+    },
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": false,
+      "allowToChangeInstallationDirectory": true,
+      "deleteAppDataOnUninstall": false,
+      "installerLanguages": [
+        "en_US",
+        "es_ES"
+      ],
+      "artifactName": "Beatfall-Setup-${version}.${ext}",
+      "shortcutName": "Beatfall",
+      "packElevateHelper": false
+    }
+  }
+}

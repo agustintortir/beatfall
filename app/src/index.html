@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src beatfall://app; style-src beatfall://app 'unsafe-inline'; font-src beatfall://app; media-src beatfall://media; img-src beatfall://cover blob: data:; connect-src beatfall://app beatfall://cover data: blob:; worker-src beatfall://app">
+<title>Beatfall</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="glass" aria-hidden="true"></canvas>
+<!-- El shader dibuja todo. Esto es la capa accesible: invisible, con foco, teclado y nombres. -->
+<main id="hit">
+  <button id="m-files" style="--x:424;--y:38;--w:70;--h:30">Archivos</button>
+  <button id="m-sys" style="--x:498;--y:38;--w:66;--h:30">Sistema</button>
+  <button id="w-pin" aria-pressed="false" title="Fijar por encima de todo (T)" style="--x:816;--y:36;--w:34;--h:34">Fijar arriba de todo</button>
+  <button id="w-min" style="--x:850;--y:36;--w:34;--h:34">Minimizar</button>
+  <button id="w-close" style="--x:888;--y:36;--w:34;--h:34">Cerrar</button>
+  <button id="prev" style="--x:112;--y:403;--w:48;--h:54">Anterior</button>
+  <button id="play" style="--x:170;--y:394;--w:72;--h:72">Reproducir</button>
+  <button id="next" style="--x:252;--y:403;--w:48;--h:54">Siguiente</button>
+  <button id="shuffle" class="sys" style="--x:58;--y:412;--w:34;--h:36">Aleatorio</button>
+  <button id="repeat" class="sys" style="--x:321;--y:412;--w:34;--h:36">Repetir</button>
+  <button id="like" class="sys" style="--x:808;--y:128;--w:32;--h:32">Me gusta</button>
+  <button id="plus" class="sys" style="--x:842;--y:128;--w:32;--h:32">Agregar a una playlist</button>
+  <button id="t-next" class="sys" style="--x:422;--y:208;--w:78;--h:30">Próximos</button>
+  <button id="t-past" class="sys" style="--x:504;--y:208;--w:86;--h:30">Anteriores</button>
+  <button id="t-lyr" class="sys" title="Letra en tiempo real (Y)" style="--x:590;--y:208;--w:58;--h:30">Lyrics</button>
+  <button id="f-queue" style="--x:422;--y:208;--w:46;--h:30">Cola</button>
+  <button id="f-lyr" title="Letra en tiempo real (Y)" style="--x:472;--y:208;--w:58;--h:30">Lyrics</button>
+  <button id="t-new" class="sys" style="--x:780;--y:208;--w:96;--h:30">Renovar los próximos</button>
+  <button id="t-out" class="sys" style="--x:784;--y:208;--w:92;--h:30">Desconectar</button>
+  <div id="list" role="listbox" aria-label="Cola" tabindex="0" style="--x:416;--y:244;--w:466;--h:234"></div>
+  <button id="folder" style="--x:416;--y:480;--w:300;--h:28">Elegir carpeta</button>
+  <div id="seek" role="slider" aria-label="Progreso" tabindex="0" style="--x:56;--y:512;--w:820;--h:28"></div>
+  <div id="vol" role="slider" aria-label="Volumen" tabindex="0" aria-valuemin="0" aria-valuemax="100" style="--x:896;--y:202;--w:32;--h:280"></div>
+</main>
+<div id="say" role="status" aria-live="polite"></div>
+<audio id="audio" crossorigin="anonymous" preload="auto"></audio>
+<script type="module" src="app.js"></script>
+</body>
+</html>
