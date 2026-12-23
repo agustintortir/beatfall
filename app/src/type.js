@@ -41,7 +41,7 @@ export class Type {
     this.ui.reverse(); const g = this.begin(this.ui[0]);
     this.font(g, 13.5, 500);
     g.fillStyle = white(v.mode === 'files' ? .95 : .48); g.fillText('Archivos', COL.x, 58);
-    g.fillStyle = white(v.mode === 'sys' ? .95 : .48); g.fillText('Sistema', COL.x + 76, 58);
+    g.fillStyle = white(v.mode === 'sys' ? .95 : .48); g.fillText('Spotify', COL.x + 76, 58);
     g.strokeStyle = white(.62); g.lineWidth = 1.3; g.lineCap = 'round'; g.beginPath();
     g.moveTo(861.5, 53); g.lineTo(872.5, 53); g.moveTo(900.5, 48.5); g.lineTo(909.5, 57.5); g.moveTo(909.5, 48.5); g.lineTo(900.5, 57.5); g.stroke();
     this.pin(g, v.pin); this.slot(g, v.mode === 'sys', v.slot);

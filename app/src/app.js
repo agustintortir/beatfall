@@ -73,7 +73,7 @@ function view() {
   const rise = (k, from) => 1 - (1 - clamp((t - from - k * .032) / .36, 0, 1)) ** 3;
   if (S.mode === 'sys') {
     const m = S.sys;
-    if (S.note) { v.title = 'Sistema'; v.note = S.note; }
+    if (S.note) { v.title = 'Sin sonido'; v.note = S.note; }
     else if (m?.title) { v.title = m.title; v.artist = m.artist; v.note = side.tip || (S.soon && side.next[0] ? `Sigue: ${side.next[0].title} – ${side.next[0].artist}` : m.album) || (side.spotify ? '' : appName(m.app)); if (side.spotify) v.song = { ready: !!side.song, liked: !!side.song?.liked, adding: !!side.add }; }
     else { v.title = 'Escuchando'; v.note = side.tip || 'Poné algo en Spotify.'; }
     Object.assign(v, { tab: side.tab, add: !!side.add, out: side.add ? 'Volver' : side.on && side.tab === 'past' ? 'Desconectar' : '', renew: !side.add && side.tab === 'next' && typeof m?.shuffle === 'boolean' ? (side.mixing ? 'mix' : 'on') : '', list: [], modes: m?.title ? { shuffle: m.shuffle ?? null, repeat: m.repeat ?? null } : null });

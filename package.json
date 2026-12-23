@@ -1,7 +1,7 @@
 {
   "name": "beatfall",
   "productName": "Beatfall",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Desktop music companion: a block of glass with water inside that rains to the beat of whatever is playing on Windows.",
   "author": "agustintortir",
   "license": "MIT",
